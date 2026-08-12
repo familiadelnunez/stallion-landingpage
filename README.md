@@ -19,6 +19,7 @@ Full rules for how the agent should operate here live in `CLAUDE.md`.
 
 ```
 .tmp/                          # disposable intermediates
+brand/                         # permanent reference material: brand guidelines, founding/planning docs
 tools/                         # deterministic scripts
 workflows/                     # SOPs
 .env                           # API keys (gitignored, never commit)

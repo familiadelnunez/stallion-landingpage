@@ -58,13 +58,15 @@ This loop is how the framework improves over time.
 **Directory layout:**
 ```
 .tmp/           # Temporary files (scraped data, intermediate exports). Regenerated as needed.
+brand/          # Permanent reference material: brand guidelines, founding docs, planning PDFs.
+                # Committed to git, never disposable -- read from here, don't touch .tmp/ for this.
 tools/          # Python scripts for deterministic execution
 workflows/      # Markdown SOPs defining what to do and how
 .env            # API keys and environment variables (NEVER store secrets anywhere else)
 credentials.json, token.json  # Google OAuth (gitignored)
 ```
 
-**Core principle:** Local files are just for processing. Anything I need to see or use lives in cloud services. Everything in `.tmp/` is disposable.
+**Core principle:** Local files are just for processing. Anything I need to see or use lives in cloud services. Everything in `.tmp/` is disposable — permanent reference material (brand guidelines, founding/planning docs) belongs in `brand/` instead, since it's read repeatedly and would be a real loss if a `.tmp/` cleanup ever swept it up.
 
 ## Bottom Line
 
