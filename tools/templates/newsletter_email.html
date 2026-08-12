@@ -14,15 +14,26 @@
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:$bg_color;">
     <tr>
       <td align="center" style="padding:32px 16px;">
-        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px; max-width:100%; background-color:$surface_color; border-radius:6px; overflow:hidden;">
+        <table role="presentation" width="620" cellpadding="0" cellspacing="0" style="width:620px; max-width:100%; background-color:$surface_color; border-radius:6px; overflow:hidden;">
 
+          <!-- Masthead -->
           <tr>
-            <td align="center" style="padding:28px 32px 20px; border-bottom:1px solid $rule_color;">
-              <div style="font-family:$display_font; font-size:22px; letter-spacing:0.06em; text-transform:uppercase; color:$accent_color; font-weight:700;">$brand_name</div>
-              <div style="font-family:$body_font; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:$muted_color; margin-top:4px;">$tagline</div>
+            <td align="center" style="padding:26px 32px 20px; border-bottom:1px solid $rule_color;">
+              <table role="presentation" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td valign="middle" style="padding-right:10px;">
+                    <img src="$logo_data_uri" width="34" height="34" alt="$brand_name mark" style="display:block; border-radius:4px;">
+                  </td>
+                  <td valign="middle" align="left">
+                    <div style="font-family:$display_font; font-size:20px; letter-spacing:0.06em; text-transform:uppercase; color:$accent_color; font-weight:700; line-height:1.2;">$brand_name</div>
+                    <div style="font-family:$body_font; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:$muted_color; margin-top:2px;">$tagline</div>
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
 
+          <!-- Headline -->
           <tr>
             <td style="padding:32px 32px 0;">
               <h1 style="margin:0 0 18px; font-family:$display_font; font-size:28px; line-height:1.25; color:$heading_color; font-weight:700;">$headline</h1>
@@ -31,29 +42,44 @@
 
           $hero_image_html
 
+          <!-- Intro -->
           <tr>
             <td style="padding:8px 32px 0; font-family:$body_font; font-size:16px; line-height:1.6; color:$text_color;">
               $intro_html
             </td>
           </tr>
 
+          $stats_html
+
+          <!-- Body sections (with interleaved images) -->
           <tr>
             <td style="padding:8px 32px 0;">
               $sections_html
             </td>
           </tr>
 
-          $extra_images_html
+          $pull_quote_html
 
+          <!-- CTA -->
           <tr>
             <td align="center" style="padding:28px 32px 32px;">
               <a href="$cta_url" style="display:inline-block; background-color:$accent_color; color:$accent_text_color; font-family:$body_font; font-size:15px; font-weight:700; text-decoration:none; padding:14px 28px; border-radius:4px;">$cta_text</a>
             </td>
           </tr>
 
+          <!-- Footer -->
           <tr>
-            <td style="padding:20px 32px 28px; border-top:1px solid $rule_color; font-family:$body_font; font-size:12px; line-height:1.6; color:$muted_color;">
-              $footer_note
+            <td style="padding:22px 32px 28px; border-top:1px solid $rule_color;">
+              <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                  <td valign="middle" width="30" style="padding-right:10px;">
+                    <img src="$logo_data_uri" width="22" height="22" alt="" style="display:block; border-radius:3px; opacity:0.85;">
+                  </td>
+                  <td valign="middle" style="font-family:$body_font; font-size:12px; line-height:1.6; color:$muted_color;">
+                    $footer_note
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
 
