@@ -22,7 +22,7 @@ The founder gives a topic (and which brand it's for). Run this end to end, but n
 | Display font | Cormorant Garamond | Space Grotesk |
 | Body font | Manrope | Inter |
 
-Source of truth: `brand/craftsmanship Guidelines.png` and `brand/Media Guidelines.png`. Re-check those if a palette/font ever seems to have drifted from this table. Clean icon-only logo marks are already extracted at `brand/stallion-craftsmanship-mark.png` and `brand/stallion-media-mark.png` — `render_newsletter_email.py` embeds these in the masthead and footer automatically per brand; no need to touch the guideline images for that.
+Source of truth: `brand/Stallion Craftsmanship Guidelines.png` for Craftsmanship's palette/type/usage rules. Media's equivalent full guideline sheet (`Media Guidelines.png`) is no longer in the repo — this table is the sole source of truth for Media's palette/fonts/voice until a new guideline sheet shows up; if one does, re-check this table against it. Clean icon-only logo marks are already extracted at `brand/stallion-craftsmanship-mark.png` and `brand/stallion-media-mark.png` — `render_newsletter_email.py` embeds these in the masthead and footer automatically per brand; no need to touch the guideline images for that.
 
 ## Quality bar — non-negotiable
 
