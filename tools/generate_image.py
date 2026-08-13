@@ -20,7 +20,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 BASE_URL = "https://api.kie.ai"
-MODEL = "google/nano-banana"
+MODEL = "nano-banana-2"
 MAX_RETRIES = 3
 POLL_START = 3
 POLL_MAX = 15
@@ -43,10 +43,15 @@ def _headers() -> dict:
     return {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
 
 
-def create_task(prompt: str, aspect_ratio: str, output_format: str) -> str:
+def create_task(prompt: str, aspect_ratio: str, output_format: str, resolution: str) -> str:
     body = {
         "model": MODEL,
-        "input": {"prompt": prompt, "output_format": output_format, "aspect_ratio": aspect_ratio},
+        "input": {
+            "prompt": prompt,
+            "output_format": output_format,
+            "aspect_ratio": aspect_ratio,
+            "resolution": resolution,
+        },
     }
     last_exc = None
     for attempt in range(1, MAX_RETRIES + 1):
@@ -93,8 +98,8 @@ def poll_task(task_id: str, timeout: int) -> list:
         delay = min(delay * POLL_MULTIPLIER, POLL_MAX)
 
 
-def generate(prompt: str, out_path: str, aspect_ratio: str, output_format: str, timeout: int):
-    task_id = create_task(prompt, aspect_ratio, output_format)
+def generate(prompt: str, out_path: str, aspect_ratio: str, output_format: str, timeout: int, resolution: str):
+    task_id = create_task(prompt, aspect_ratio, output_format, resolution)
     print(f"Created task {task_id}")
     result_urls = poll_task(task_id, timeout)
 
@@ -112,6 +117,7 @@ def main():
     parser.add_argument("--out", required=True, help="Output image path")
     parser.add_argument("--aspect-ratio", default="16:9")
     parser.add_argument("--output-format", default="png", choices=["png", "jpeg"])
+    parser.add_argument("--resolution", default="2K", choices=["1K", "2K", "4K"])
     parser.add_argument("--timeout", type=int, default=300, help="Poll timeout in seconds")
     parser.add_argument("--dry-run", action="store_true", help="Skip the API call, write a placeholder image")
     args = parser.parse_args()
@@ -125,7 +131,7 @@ def main():
         return
 
     print(f'Generating image for prompt: "{args.prompt}"')
-    generate(args.prompt, args.out, args.aspect_ratio, args.output_format, args.timeout)
+    generate(args.prompt, args.out, args.aspect_ratio, args.output_format, args.timeout, args.resolution)
     print(f"Saved image to {args.out}")
 
 
